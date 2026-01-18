@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Drishti Mithi - Alphabets</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: lightgrey;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: darkgrey;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 15px;
+    }
+
+    .main {
+      display: flex;
+      height: calc(100vh - 70px);
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .line {
+      color: black;
+      margin: 8px 0;
+    }
+
+    .slider-container {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .slider-container input[type="range"] {
+      width: 300px;
+    }
+
+    .sidebar {
+      width: 100px;
+      background-color: darkgrey;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .color-button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin: 10px;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+  </style>
+</head>
+<body>
+
+<header>Dyop Acuity Test</header>
+
+<div class="main">
+  <div class="content">
+    <div id="line1" class="line">H D K C R</div>
+    <div id="line2" class="line">C S R H N</div>
+    <div id="line3" class="line">S V Z D K</div>
+    <div id="line4" class="line">N C V O Z</div>
+    <div id="line5" class="line">R H S D V</div>
+    <div id="line6" class="line">S N R O H</div>
+    <div id="line7" class="line">O D H K R</div>
+
+    <div class="slider-container">
+      <label for="fontSlider"><strong>Adjust Font Size</strong></label><br>
+      <input type="range" min="20" max="100" value="63" step="1" id="fontSlider">
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="color-button" style="background-color: red;" onclick="setColor('red')"></div>
+    <div class="color-button" style="background-color: green;" onclick="setColor('green')"></div>
+    <div class="color-button" style="background-color: blue;" onclick="setColor('blue')"></div>
+    <div class="color-button" style="background-color: yellow;" onclick="setColor('yellow')"></div>
+    <div class="color-button" style="background-color: orange;" onclick="setColor('orange')"></div>
+    <div class="color-button" style="background-color: purple;" onclick="setColor('purple')"></div>
+  </div>
+</div>
+
+<script>
+  const lines = [
+    document.getElementById('line1'),
+    document.getElementById('line2'),
+    document.getElementById('line3'),
+    document.getElementById('line4'),
+    document.getElementById('line5'),
+    document.getElementById('line6'),
+    document.getElementById('line7')
+  ];
+
+  const slider = document.getElementById('fontSlider');
+
+  slider.addEventListener('input', () => {
+    const base = parseFloat(slider.value);
+    const fontSizes = [
+      base,
+      base - 13,
+      base - 23,
+      base - 31,
+      base - 38,
+      base - 43,
+      base - 47
+    ];
+
+    for (let i = 0; i < lines.length; i++) {
+      const size = Math.max(10, fontSizes[i]); // Prevent disappearing lines
+      lines[i].style.fontSize = size + "px";
+    }
+  });
+
+  function setColor(color) {
+    lines.forEach(line => {
+      line.style.color = color;
+    });
+  }
+
+  // Init default font sizes
+  slider.dispatchEvent(new Event('input'));
+</script>
+
+</body>
+</html>

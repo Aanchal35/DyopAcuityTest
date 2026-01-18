@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drishti Mithi - Circles</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: lightgrey;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 15px;
+      background-color: darkgrey;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .main-container {
+      display: flex;
+      height: calc(100vh - 70px);
+      background-color: lightgrey;
+    }
+
+    .sidebar, .rightbar {
+      width: 200px;
+      padding: 20px;
+      background-color: lightgrey;
+    }
+
+    .rightbar {
+      box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .center-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: start;
+      padding: 20px;
+      background-color: lightgrey;
+    }
+
+    canvas {
+      background-color: lightgrey;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      margin-top: 25px;
+      margin-bottom: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .rpm-slider {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      width: 350px;
+      text-align: center;
+    }
+
+    button, select {
+      padding: 12px 22px;
+      font-size: 16px;
+      background-color: black;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: darkgray;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .colors {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>Dyop Acuity Test</header>
+
+  <div class="main-container">
+    <!-- Left -->
+    <div class="sidebar">
+      <label for="sizeDropdown">Select Circle Size:</label>
+      <select id="sizeDropdown"></select>
+    </div>
+
+    <!-- Center -->
+    <div class="center-content">
+      <canvas id="circleCanvas" width="900" height="400"></canvas>
+
+      <div class="controls">
+        <button onclick="showNextCircle()">Next Circle</button>
+        <button onclick="rotate(true)">Rotate Clockwise</button>
+        <button onclick="rotate(false)">Rotate Anticlockwise</button>
+        <button onclick="resetCircles()">Reset</button>
+        <button onclick="toggleAutoChange(this)">Auto</button>
+        <button onclick="goToAlphabets()">Alphabets</button>
+      </div>
+
+      <div class="rpm-slider">
+        <label for="rpmSlider">Select RPM:</label>
+        <input type="range" id="rpmSlider" min="0" max="60" value="20" oninput="changeSpeed(this.value)">
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="rightbar">
+      <label>Choose Color Combination:</label>
+      <div class="colors">
+        <button onclick="changeColor('red', 'green')">Red / Green</button>
+        <button onclick="changeColor('red', 'yellow')">Red / Yellow</button>
+        <button onclick="changeColor('yellow', 'green')">Yellow / Green</button>
+        <button onclick="changeColor('white', 'black')">Black / White</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("circleCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const arcMinSizes = [6, 7, 8, 9, 10, 11, 13, 17, 20];
+    let currentIndex = arcMinSizes.length - 1;
+    let rotationAngle = 0;
+    let direction = 1;
+    let animationId;
+    let speed = 80 / 20;
+    let auto = false;
+    let whiteColor = "white";
+    let blackColor = "black";
+
+    const sizeDropdown = document.getElementById("sizeDropdown");
+    arcMinSizes.slice().reverse().forEach((size, index) => {
+      const opt = document.createElement("option");
+      opt.value = arcMinSizes.length - 1 - index;
+      opt.innerText = size + " arc min";
+      sizeDropdown.appendChild(opt);
+    });
+    sizeDropdown.selectedIndex = 0;
+    sizeDropdown.onchange = () => {
+      currentIndex = parseInt(sizeDropdown.value);
+      draw();
+    };
+
+    function draw() {
+      cancelAnimationFrame(animationId);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const radius = arcMinSizes[currentIndex] * 7; // Slightly larger circles now
+
+      const centerX1 = canvas.width / 2 - 200;
+      const centerX2 = canvas.width / 2 + 200;
+      const centerY = canvas.height / 2;
+
+      drawDashedCircle(centerX1, centerY, radius);
+      drawDashedCircle(centerX2, centerY, radius);
+
+      if (direction !== 0) {
+        rotationAngle += direction * (1 / (60 * speed)) * 2 * Math.PI;
+        animationId = requestAnimationFrame(draw);
+      }
+    }
+
+    function drawDashedCircle(x, y, radius) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotationAngle);
+      for (let i = 0; i < 24; i++) {
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, (i * Math.PI) / 12, ((i + 1) * Math.PI) / 12);
+        ctx.strokeStyle = i % 2 === 0 ? blackColor : whiteColor;
+        ctx.lineWidth = radius / 6.2; // Slightly thicker
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function rotate(clockwise) {
+      direction = clockwise ? 1 : -1;
+      draw();
+    }
+
+    function stop() {
+      direction = 0;
+      cancelAnimationFrame(animationId);
+    }
+
+    function changeSpeed(rpm) {
+      if (rpm == 0) {
+        stop();
+      } else {
+        speed = 60 / rpm;
+        draw();
+      }
+    }
+
+    function showNextCircle() {
+      currentIndex = (currentIndex + 1) % arcMinSizes.length;
+      sizeDropdown.selectedIndex = arcMinSizes.length - 1 - currentIndex;
+      draw();
+    }
+
+    function resetCircles() {
+      whiteColor = "white";
+      blackColor = "black";
+      currentIndex = arcMinSizes.length - 1;
+      sizeDropdown.selectedIndex = 0;
+      draw();
+    }
+
+    function toggleAutoChange(btn) {
+      auto = !auto;
+      btn.innerText = auto ? "Stop Auto" : "Auto";
+      if (auto) {
+        setInterval(() => {
+          if (auto) showNextCircle();
+        }, 2000);
+      }
+    }
+
+    function changeColor(white, black) {
+      whiteColor = white;
+      blackColor = black;
+      draw();
+    }
+
+    function goToAlphabets() {
+      window.location.href = "alphabets.html";
+    }
+
+    draw();
+  </script>
+</body>
+</html>

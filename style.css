@@ -1,0 +1,83 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  canvas {
+    background: #eee;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #aaa;
+    margin-top: 20px;
+  }
+  
+  h1 {
+    margin-bottom: 20px;
+  }
+  
+  button, select {
+    padding: 10px 15px;
+    margin: 5px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .start-container .eye {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+  }
+  
+  .outer-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #fff 0%, #000 100%);
+    border: 6px solid darkcyan;
+    position: absolute;
+  }
+  
+  .iris {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #3caaff 0%, #003366 100%);
+    position: absolute;
+    top: 20px;
+    left: 20px;
+  }
+  
+  .rotating {
+    animation: spin 5s linear infinite;
+  }
+  
+  .pupil {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #191919;
+    position: absolute;
+    top: 70px;
+    left: 70px;
+    box-shadow: 0 0 10px black;
+  }
+  
+  .shine {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.4;
+    position: absolute;
+    top: 65px;
+    left: 90px;
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  

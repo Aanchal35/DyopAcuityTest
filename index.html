@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drishti Mithi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #d3eafd, #c8e0e0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 60px;
+      background: #ffffffee;
+      border-radius: 30px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+      max-width: 800px;
+    }
+
+    .eye {
+      position: relative;
+      width: 360px;
+      height: 360px;
+      margin: 0 auto 40px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .outer-circle {
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.6) 0%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0.1) 100%);
+      border: 8px solid rgb(19, 22, 22);
+      position: absolute;
+      top: 0;
+      left: 0;
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+    }
+
+    .iris {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgb(60,150,255) 0%, rgb(0,102,204) 60%, rgb(0,51,102) 100%);
+      border: 4px solid darkcyan;
+      position: absolute;
+      top: 60px;
+      left: 60px;
+      animation: spin 6s linear infinite;
+    }
+
+    .pupil {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgb(25, 25, 25);
+      position: absolute;
+      top: 135px;
+      left: 135px;
+      box-shadow: 0 0 20px black;
+    }
+
+    .shine {
+      width: 22px;
+      height: 22px;
+      background: white;
+      opacity: 0.4;
+      border-radius: 50%;
+      position: absolute;
+      top: 120px;
+      left: 210px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #222;
+      text-shadow: 2px 2px 6px lightblue;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 20px;
+      color: #444;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px #ccc;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 14px 35px;
+      border: none;
+      border-radius: 12px;
+      background-color: #333;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #555;
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 600px) {
+      .eye {
+        width: 260px;
+        height: 260px;
+      }
+
+      .outer-circle {
+        width: 260px;
+        height: 260px;
+      }
+
+      .iris {
+        width: 180px;
+        height: 180px;
+        top: 40px;
+        left: 40px;
+      }
+
+      .pupil {
+        width: 65px;
+        height: 65px;
+        top: 98px;
+        left: 98px;
+      }
+
+      .shine {
+        width: 14px;
+        height: 14px;
+        top: 90px;
+        left: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="eye">
+      <div class="outer-circle"></div>
+      <div class="iris"></div>
+      <div class="pupil"></div>
+      <div class="shine"></div>
+    </div>
+    <h1>Drishti Mithi</h1>
+    <p>Welcome to the Drishti Mithi</p>
+    <button onclick="startTest()">Start</button>
+  </div>
+
+  <script>
+    function startTest() {
+      window.location.href = "circles.html";
+    }
+  </script>
+</body>
+</html>
